@@ -1,0 +1,1 @@
+# Veritas_admin_daerah
