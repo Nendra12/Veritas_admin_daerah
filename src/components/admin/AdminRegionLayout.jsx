@@ -60,7 +60,7 @@ function AdminRegionLayout() {
                         text-white bg-red-500 hover:bg-red-600 
                         border border-red-500 hover:border-red-600
                         transition-colors cursor-pointer"
-                onClick={() => navigate("http://localhost:5173/admin/daerah")}
+                onClick={() => navigate("/admin/daerah")}
             >
                 Logout
             </button>
