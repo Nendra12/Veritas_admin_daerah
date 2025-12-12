@@ -6,6 +6,13 @@ function AdminRegionLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const navigate = useNavigate();
 
+  const handleLogout = () => {
+    // Hapus token dari localStorage
+    localStorage.removeItem('token');
+    // Redirect ke login page
+    navigate("/admin/daerah");
+  };
+
   const navLinkBase =
     "flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition";
   const navLinkInactive =
@@ -60,7 +67,7 @@ function AdminRegionLayout() {
                         text-white bg-red-500 hover:bg-red-600 
                         border border-red-500 hover:border-red-600
                         transition-colors cursor-pointer"
-                onClick={() => navigate("/admin/daerah")}
+                onClick={handleLogout}
             >
                 Logout
             </button>
@@ -148,9 +155,6 @@ function AdminRegionLayout() {
             <div className="flex flex-col">
               <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                 Panel Admin Daerah
-              </span>
-              <span className="text-sm font-medium text-slate-800">
-                Pengadilan Negeri 
               </span>
             </div>
           </div>

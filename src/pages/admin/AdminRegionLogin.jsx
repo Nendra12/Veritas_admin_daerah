@@ -1,6 +1,7 @@
 // src/pages/admin/AdminRegionLogin.jsx
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { authAPI } from "../../utils/api";
 
 // --- Komponen Loader Sederhana yang Keren ---
 const ThemedSpinner = () => (
@@ -21,15 +22,32 @@ function AdminRegionLogin() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      console.log('Login attempt with:', { email, password });
+    setError('');
+
+    try {
+      const response = await authAPI.login(email, password);
+      
+      if (response.error) {
+        setError(response.message || 'Login gagal');
+        setIsSubmitting(false);
+        return;
+      }
+
+      // Simpan token ke localStorage
+      localStorage.setItem('token', response.data.token);
+      
+      // Redirect ke dashboard
       navigate("/admin/daerah/panel/dashboard");
-    }, 1500);
+    } catch (err) {
+      console.error('Login error:', err);
+      setError(err.message || 'Terjadi kesalahan saat login');
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -43,6 +61,14 @@ function AdminRegionLogin() {
 
         {/* ------------------ FORM ASLI ------------------ */}
         <form onSubmit={handleSubmit} className="space-y-4 text-sm">
+          {/* Error Message */}
+          {error && (
+            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
+              <p className="font-semibold">Login Gagal</p>
+              <p className="text-xs mt-1">{error}</p>
+            </div>
+          )}
+
           <div>
             <label className="mb-1 block text-xs font-semibold text-gray-700">
               Email / Username
